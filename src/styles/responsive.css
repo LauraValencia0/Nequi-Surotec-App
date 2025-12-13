@@ -1,0 +1,17 @@
+@media (max-width: 480px) {
+    .app-container {
+        padding: 15px;
+    }
+
+    .saldo-card h2 {
+        font-size: 2rem;
+    }
+
+    .login-container {
+        padding: 25px;
+    }
+    
+    nav {
+        padding: 1rem;
+    }
+}
