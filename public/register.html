@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luks App - Registro</title>
+    <!-- Reutilizamos tus estilos principales -->
+    <link rel="stylesheet" href="../src/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <div class="login-container" style="max-width: 450px;"> <!-- Un poco más ancho -->
+            <h1 style="color: #6C63FF;">Crear Cuenta</h1>
+            <p style="color: #aaa; margin-bottom: 20px;">Únete a la nueva banca.</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" id="nombre" placeholder="Nombre Completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="tel" id="telefono" placeholder="Celular (10 dígitos)" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Correo Electrónico" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Contraseña (mín 6 caracteres)" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" placeholder="Confirmar Contraseña" required>
+                </div>
+
+                <button type="submit" id="btnRegister" style="margin-top: 10px;">Registrarme</button>
+                
+                <p id="errorMsg" style="color: #FF6B6B; display: none; margin-top: 10px; font-size: 0.9rem;"></p>
+            </form>
+
+            <div style="margin-top: 20px; font-size: 0.9rem;">
+                <a href="index.html" style="color: #6C63FF; text-decoration: none;">¿Ya tienes cuenta? Inicia sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Importante: type="module" -->
+    <script type="module" src="../src/views/register.js"></script>
+</body>
+</html>

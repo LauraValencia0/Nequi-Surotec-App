@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luks App</title>
+    <link rel="stylesheet" href="../src/styles/main.css"> 
+</head>
+<body>
+    <div id="app">
+        <div class="login-container">
+            <h1 style="margin: 35px;">Luks App</h1>
+            <form id="loginForm">
+                <input type="text" id="identificador" style="padding: 15px; margin: 5px;" placeholder="Usuario" required>
+                <input type="password" id="password" style="padding: 15px; margin: 5px;" placeholder="Contraseña" required>
+                
+                <button type="submit" id="btnLogin">Entrar</button>
+                
+                <p id="errorMsg" style="color: red; display: none;"></p>
+
+                <div class="register-link">
+                    ¿No tienes cuenta? <a href="./register.html">Regístrate aquí</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../src/main.js"></script>
+</body>
+</html>
