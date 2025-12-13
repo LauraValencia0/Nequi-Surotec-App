@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luks App - Préstamos</title>
+    <link rel="stylesheet" href="../src/styles/main.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        body { margin: 0; font-family: sans-serif; background-color: #121212; color: white; }
+        .hidden { display: none !important; }
+        
+        /* Estilos específicos para Préstamos */
+        .loan-card {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.2);
+            margin-bottom: 30px;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .loan-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+        }
+
+        .request-card {
+            background: #1E1E1E;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        input, select {
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+        
+        .btn-request { background-color: #6C63FF; color: white; }
+        .btn-pay { background-color: white; color: #00b894; margin-top: 15px; }
+        .btn-main:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+    <nav style="display: flex; justify-content: space-between; padding: 1rem; background: #1E1E1E; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="dashboard.html" style="color: white; font-size: 1.2rem;"><i class="fas fa-arrow-left"></i></a>
+            <h2 style="color: #6C63FF; margin: 0;">Mis Préstamos</h2>
+        </div>
+    </nav>
+
+    <div class="app-container" style="padding: 20px; max-width: 500px; margin: 0 auto;">
+        
+        <div id="loader" style="text-align: center; margin-top: 50px;">
+            <i class="fas fa-spinner fa-spin fa-2x" style="color: #6C63FF;"></i>
+            <p>Consultando estado financiero...</p>
+        </div>
+
+        <div id="main-content" class="hidden">
+            
+            <div id="section-active-loan" class="hidden">
+                <div class="loan-card">
+                    <i class="fas fa-check-circle fa-3x" style="margin-bottom: 10px;"></i>
+                    <h2 style="margin: 0;">Crédito Activo</h2>
+                    <p style="opacity: 0.9;">Tienes un préstamo en curso</p>
+
+                    <div class="loan-detail-row">
+                        <span>Monto Original:</span>
+                        <strong id="lblMontoOriginal">$ 0</strong>
+                    </div>
+                    <div class="loan-detail-row">
+                        <span>Saldo Pendiente:</span>
+                        <strong id="lblSaldoPendiente" style="font-size: 1.2em;">$ 0</strong>
+                    </div>
+                    <div class="loan-detail-row">
+                        <span>Plazo:</span>
+                        <strong id="lblPlazo">0 Meses</strong>
+                    </div>
+
+                    <button id="btnPagar" class="btn-main btn-pay">
+                        Pagar Cuota <i class="fas fa-wallet"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="section-request-loan" class="hidden">
+                <div class="request-card">
+                    <h3 style="color: #6C63FF; margin-top: 0;">Solicitar Nuevo Crédito 🚀</h3>
+                    <p style="color: #aaa; font-size: 0.9em; margin-bottom: 20px;">
+                        El dinero se depositará en tu billetera inmediatamente tras la aprobación.
+                    </p>
+
+                    <form id="form-solicitud">
+                        <label style="color: #ccc; display: block; margin-bottom: 5px;">Monto a solicitar ($)</label>
+                        <input type="number" id="montoSolicitud" placeholder="Mínimo 10.000" min="10000" required>
+
+                        <label style="color: #ccc; display: block; margin-bottom: 5px;">Plazo a pagar</label>
+                        <select id="cuotasSolicitud">
+                            <option value="1">1 Mes</option>
+                            <option value="3">3 Meses</option>
+                            <option value="6">6 Meses</option>
+                            <option value="12">12 Meses</option>
+                        </select>
+
+                        <button type="submit" class="btn-main btn-request">
+                            ¡Solicitar Ahora!
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="../src/views/loans.js"></script>
+</body>
+</html>
